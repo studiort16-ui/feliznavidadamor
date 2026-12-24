@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, Mi Amor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display, Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos delicados -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Configuración de fuentes y variables personalizadas */
+        :root {
+            --color-gold: #e6c27a;
+            --color-gold-light: #f8e5b5;
+            --color-velvet-red: #8b1e2b;
+            --color-cream: #fdf8ef;
+            --color-midnight: #0c1428;
+            --color-burgundy: #2c0b16;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1d1532 0%, #0f172a 45%, #2a0a16 100%);
+            background-attachment: fixed;
+            color: var(--color-cream);
+            overflow-x: hidden;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Canvas de nieve y chispas en el fondo */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Canvas de partículas para el deseo final */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Efecto de brillo dorado en textos */
+        .gold-glow {
+            text-shadow: 0 0 18px rgba(230, 194, 122, 0.5), 0 0 35px rgba(230, 194, 122, 0.25);
+        }
+
+        /* Cristal esmerilado elegante */
+        .glass-card {
+            background: rgba(255, 248, 239, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 194, 122, 0.28);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Luces navideñas alrededor de la Polaroid */
+        .fairy-light {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ffefc2;
+            box-shadow: 0 0 12px 4px rgba(255, 215, 110, 0.8);
+            animation: twinkle 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        /* Marco Polaroid */
+        .polaroid-frame {
+            background: linear-gradient(145deg, #fffdf9, #f5ede0);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.65), 0 0 25px rgba(230, 194, 122, 0.25);
+            transform: rotate(-1.5deg);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+        }
+
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 30px 65px rgba(0, 0, 0, 0.75), 0 0 35px rgba(230, 194, 122, 0.4);
+        }
+
+        /* Animación del sobre de Navidad */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 260px;
+            background: linear-gradient(135deg, #7d1926, #571019);
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 210px solid transparent;
+            border-right: 210px solid transparent;
+            border-top: 140px solid #962131;
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        /* Ajuste responsivo para la solapa del sobre */
+        @media (max-width: 460px) {
+            .envelope {
+                max-width: 320px;
+                height: 210px;
+            }
+            .envelope-flap {
+                border-left-width: 160px;
+                border-right-width: 160px;
+                border-top-width: 115px;
+            }
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 110px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #f5d88f, #c4963e 70%, #8a6420);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+            z-index: 5;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        @media (max-width: 460px) {
+            .wax-seal {
+                top: 90px;
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        .letter-paper {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(-20px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(180deg, #fffdf9 0%, #f9f1e2 100%);
+            color: #3a2325;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .letter-paper.visible {
+            max-height: 1600px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 2rem;
+        }
+
+        /* Tarjetas Flip para "Razones por las que te amo" */
+        .reason-card {
+            perspective: 1000px;
+            min-height: 170px;
+            cursor: pointer;
+        }
+
+        .reason-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .reason-card.flipped .reason-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .reason-front, .reason-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+
+        .reason-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, rgba(139, 30, 43, 0.92), rgba(74, 15, 25, 0.95));
+            border: 1px solid rgba(230, 194, 122, 0.6);
+        }
+
+        /* Animación de pulso suave */
+        .pulse-gold {
+            animation: pulseGold 2.5s infinite;
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(230, 194, 122, 0.5); }
+            50% { box-shadow: 0 0 28px 8px rgba(230, 194, 122, 0.35); }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen antialiased selection:bg-[#e6c27a] selection:text-[#1d1532]">
+
+    <!-- Canvas de fondo con nieve y destellos dorados -->
+    <canvas id="snowCanvas"></canvas>
+    <!-- Canvas para la lluvia de corazones dorados -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Botón flotante para la cajita de música navideña -->
+    <button id="musicBtn" aria-label="Activar o desactivar música navideña"
+        class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-2.5 rounded-full glass-card text-[#f8e5b5] border border-[#e6c27a]/50 hover:bg-[#e6c27a]/20 transition-all duration-300 shadow-xl">
+        <i id="musicIcon" class="fa-solid fa-music text-sm"></i>
+        <span id="musicLabel" class="text-xs sm:text-sm font-medium tracking-wide">Música: Apagada</span>
+    </button>
+
+    <!-- Contenido Principal -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- 1. PORTADA (HERO) -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center py-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e6c27a]/40 bg-[#e6c27a]/10 text-[#f8e5b5] text-xs sm:text-sm tracking-widest uppercase mb-6">
+                <i class="fa-solid fa-star text-[#e6c27a] text-xs"></i>
+                <span>Nochebuena Contigo</span>
+                <i class="fa-solid fa-star text-[#e6c27a] text-xs"></i>
+            </div>
+
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-[#f8e5b5] gold-glow leading-tight mb-6">
+                Feliz Navidad, mi amor
+            </h1>
+
+            <p class="font-serif-elegant italic text-lg sm:text-2xl text-[#fdf8ef]/90 max-w-2xl leading-relaxed mb-10 px-2">
+                Aunque hoy nos separen kilómetros y fronteras, mi corazón celebra contigo.
+            </p>
+
+            <!-- Detalle visual de conexión entre dos estrellas/corazones -->
+            <div class="flex items-center justify-center gap-4 text-[#e6c27a]/80 mb-12">
+                <span class="w-12 sm:w-20 h-[1px] bg-gradient-to-r from-transparent to-[#e6c27a]"></span>
+                <i class="fa-solid fa-heart text-[#d44d5c] text-lg animate-pulse"></i>
+                <span class="text-xs uppercase tracking-[0.2em] text-[#f8e5b5]/80">Bajo el mismo cielo</span>
+                <i class="fa-solid fa-heart text-[#d44d5c] text-lg animate-pulse"></i>
+                <span class="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-[#e6c27a]"></span>
+            </div>
+
+            <a href="#nuestra-foto"
+               class="pulse-gold group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#8b1e2b] via-[#a32635] to-[#8b1e2b] border border-[#e6c27a]/70 text-[#fdf8ef] font-medium text-base sm:text-lg tracking-wide shadow-2xl hover:scale-105 transition-all duration-300">
+                <i class="fa-solid fa-gift text-[#f8e5b5] group-hover:rotate-12 transition-transform"></i>
+                <span>Abrir tu sorpresa</span>
+            </a>
+        </section>
+
+        <!-- 2. MARCO DE FOTO INTERACTIVA (POLAROID NAVIDEÑA) -->
+        <section id="nuestra-foto" class="py-16 sm:py-24 flex flex-col items-center">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-5xl sm:text-6xl text-[#f8e5b5] gold-glow mb-3">
+                    Nuestro Recuerdo
+                </h2>
+                <p class="text-[#fdf8ef]/80 text-sm sm:text-base max-w-md mx-auto">
+                    Un lugar especial para guardar esa foto que nos hace sonreír sin importar la distancia.
+                </p>
+            </div>
+
+            <!-- Contenedor de Polaroid con luces navideñas -->
+            <div class="relative p-4 sm:p-6">
+                <!-- Lucecitas alrededor del marco -->
+                <span class="fairy-light -top-1 left-8" style="animation-delay: 0s;"></span>
+                <span class="fairy-light top-10 -left-2" style="animation-delay: 0.5s;"></span>
+                <span class="fairy-light -top-2 right-12" style="animation-delay: 1s;"></span>
+                <span class="fairy-light top-1/2 -right-2" style="animation-delay: 0.3s;"></span>
+                <span class="fairy-light -bottom-1 left-16" style="animation-delay: 1.2s;"></span>
+                <span class="fairy-light -bottom-2 right-14" style="animation-delay: 0.7s;"></span>
+
+                <div class="polaroid-frame relative w-[300px] sm:w-[370px] rounded-xl p-4 pb-8 border-2 border-[#e6c27a]/60">
+                    <!-- Cinta adhesiva dorada decorativa en la parte superior -->
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 bg-[#e6c27a]/75 rounded-sm shadow-sm transform -rotate-2"></div>
+
+                    <!-- Área de la fotografía -->
+                    <div id="photoDropZone"
+                         class="relative w-full aspect-[4/4] rounded-lg overflow-hidden bg-gradient-to-br from-[#231428] via-[#3a1626] to-[#1a1f36] border border-[#e6c27a]/40 flex flex-col items-center justify-center text-center">
+
+                        <!-- Imagen fija configurada desde el script -->
+                        <img id="uploadedPhoto" src="" alt="Nuestra foto especial" class="hidden w-full h-full object-cover">
+
+                        <!-- Vista previa de respaldo si aún no hay enlace ni archivo local -->
+                        <div id="photoPlaceholder" class="p-6 flex flex-col items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-[#e6c27a]/15 border border-[#e6c27a]/50 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-camera-retro text-2xl text-[#f8e5b5]"></i>
+                            </div>
+                            <p class="font-serif-elegant italic text-[#f8e5b5] text-lg mb-1">Nuestra Foto Favorita</p>
+                            <p class="text-xs text-[#fdf8ef]/70">Configura FOTO_FIJA_URL en el código para fijar la imagen</p>
+                        </div>
+                    </div>
+
+                    <!-- Texto editable debajo de la foto -->
+                    <div class="mt-5 text-center">
+                        <input id="photoCaption" type="text" value="Nuestro momento favorito"
+                               aria-label="Editar texto de la foto"
+                               class="w-full text-center bg-transparent font-script text-3xl sm:text-4xl text-[#4a1c24] focus:outline-none focus:border-b border-[#e6c27a] transition-all">
+                        <p class="text-[11px] text-[#8b6a52] mt-1 tracking-wide">
+                            <i class="fa-solid fa-pen text-[9px] mr-1"></i> Te amo muchooo mua mua
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CARTA DE NAVIDAD EN UN SOBRE INTERACTIVO -->
+        <section id="carta-amor" class="py-16 sm:py-24 flex flex-col items-center">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-5xl sm:text-6xl text-[#f8e5b5] gold-glow mb-3">
+                    Una Carta para Ti
+                </h2>
+                <p class="text-[#fdf8ef]/80 text-sm sm:text-base">
+                    Toca el sello dorado para abrir el sobre y leer lo que siente mi corazón.
+                </p>
+            </div>
+
+            <!-- Sobre Interactivo -->
+            <div class="envelope-wrapper w-full flex flex-col items-center">
+                <div id="envelopeBox" class="envelope flex items-end justify-center p-6" title="Toca para abrir o cerrar el sobre">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal flex items-center justify-center">
+                        <i class="fa-solid fa-heart text-[#6e1521] text-xl"></i>
+                    </div>
+                    <div class="text-center z-20 mb-2">
+                        <p class="font-script text-2xl sm:text-3xl text-[#f8e5b5]/95">Para mi amor</p>
+                        <p class="text-[11px] uppercase tracking-[0.2em] text-[#fdf8ef]/70 mt-1" id="envelopeHint">
+                            Toca para abrir
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Papel de la carta que se despliega -->
+                <div id="letterPaper" class="letter-paper w-full max-w-2xl rounded-2xl p-6 sm:p-10 border-2 border-[#e6c27a]/60 relative">
+                    <!-- Barra superior con botón para editar -->
+                    <div class="flex items-center justify-between border-b border-[#e6c27a]/40 pb-4 mb-6">
+                        <span class="font-serif-elegant italic text-[#8b1e2b] text-lg sm:text-xl">
+                            25 de Diciembre
+                        </span>
+                        <button id="toggleEditLetterBtn"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#8b1e2b]/10 text-[#8b1e2b] hover:bg-[#8b1e2b]/20 text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            
+                        </button>
+                    </div>
+
+                    <!-- Vista de lectura de la carta -->
+                    <div id="letterDisplay" class="space-y-4 text-sm sm:text-base leading-relaxed font-medium text-[#422a2c]">
+                        <p id="letterSalutation" class="font-script text-4xl text-[#8b1e2b]">Mi amor,</p>
+                        <p id="letterBody" class="whitespace-pre-line">Esta Navidad  no puedo abrazarte físicamente ni brindar contigo bajo las mismas luces. Sin embargo, cada estrella que miro en el cielo me recuerda a ti y me llena el corazón de calma.
+
+La distancia solo me ha demostrado lo inmenso y real que es lo nuestro. Extraño tu risa, tus abrazos, tu voz de cerca y la magia que le das a cada uno de mis días.
+
+Gracias por caminar conmigo incluso desde lejos, por tu paciencia, por tu ternura y por ser mi hogar sin  que estés lejos. Hoy mi único deseo de Navidad es que muy pronto la distancia sea solo un recuerdo y podamos celebrar juntos, piel con piel.
+
+Te amo con toda mi alma, hoy y siempre.</p>
+                        <div class="pt-4 text-right">
+                            <p class="text-xs uppercase tracking-widest text-[#8b6a52]">Con todo mi amor,</p>
+                            <p id="letterSignature" class="font-script text-4xl text-[#8b1e2b] mt-1">Tu amor que te extraña</p>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de edición (oculto por defecto) -->
+                    <div id="letterEditor" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-[#8b1e2b] mb-1">Saludo:</label>
+                            <input id="editSalutation" type="text" class="w-full px-3 py-2 rounded-lg border border-[#e6c27a] bg-white/80 text-[#3a2325] text-sm focus:outline-none focus:ring-2 focus:ring-[#8b1e2b]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#8b1e2b] mb-1">Mensaje de la carta:</label>
+                            <textarea id="editBody" rows="7" class="w-full px-3 py-2 rounded-lg border border-[#e6c27a] bg-white/80 text-[#3a2325] text-sm focus:outline-none focus:ring-2 focus:ring-[#8b1e2b]"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#8b1e2b] mb-1">Tu firma / nombre:</label>
+                            <input id="editSignature" type="text" class="w-full px-3 py-2 rounded-lg border border-[#e6c27a] bg-white/80 text-[#3a2325] text-sm focus:outline-none focus:ring-2 focus:ring-[#8b1e2b]">
+                        </div>
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button id="saveLetterBtn" class="px-5 py-2 rounded-full bg-[#8b1e2b] text-[#fdf8ef] text-xs font-semibold hover:bg-[#a32635] transition-colors">
+                                <i class="fa-solid fa-check mr-1"></i> Guardar cambios
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CARTA DE NAVIDAD EN UN SOBRE INTERACTIVO -->
+        <!-- 4. RAZONES POR LAS QUE TE AMO -->
+        <section id="razones" class="py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-5xl sm:text-6xl text-[#f8e5b5] gold-glow mb-3">
+                    Razones por las que te amo
+                </h2>
+                <p class="text-[#fdf8ef]/80 text-sm sm:text-base max-w-lg mx-auto">
+                    A pesar de la distancia, hay infinitas razones para elegirte cada día. Toca cada adorno para descubrirlas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjeta 1 -->
+                <div class="reason-card" onclick="this.classList.toggle('flipped')">
+                    <div class="reason-card-inner">
+                        <div class="reason-front glass-card p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#e6c27a]/20 border border-[#e6c27a]/50 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-star text-[#f8e5b5] text-xl"></i>
+                            </div>
+                            <h3 class="font-serif-elegant text-xl text-[#f8e5b5]">Tu luz única</h3>
+                            <p class="text-xs text-[#fdf8ef]/60 mt-2">Toca para abrir</p>
+                        </div>
+                        <div class="reason-back p-6 flex items-center justify-center text-center">
+                            <p class="text-sm sm:text-base text-[#fdf8ef] leading-relaxed">
+                                Porque iluminas mis días incluso a través de una pantalla y con una sola sonrisa haces que todo valga la pena.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="reason-card" onclick="this.classList.toggle('flipped')">
+                    <div class="reason-card-inner">
+                        <div class="reason-front glass-card p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#e6c27a]/20 border border-[#e6c27a]/50 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-heart text-[#e6c27a] text-xl"></i>
+                            </div>
+                            <h3 class="font-serif-elegant text-xl text-[#f8e5b5]">Tu corazón</h3>
+                            <p class="text-xs text-[#fdf8ef]/60 mt-2">Toca para abrir</p>
+                        </div>
+                        <div class="reason-back p-6 flex items-center justify-center text-center">
+                            <p class="text-sm sm:text-base text-[#fdf8ef] leading-relaxed">
+                                Por la dulzura con la que me cuidas, me escuchas y me haces sentir amado en cada mensaje de buenos días y buenas noches.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="reason-card" onclick="this.classList.toggle('flipped')">
+                    <div class="reason-card-inner">
+                        <div class="reason-front glass-card p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#e6c27a]/20 border border-[#e6c27a]/50 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-globe text-[#f8e5b5] text-xl"></i>
+                            </div>
+                            <h3 class="font-serif-elegant text-xl text-[#f8e5b5]">Nuestra fuerza</h3>
+                            <p class="text-xs text-[#fdf8ef]/60 mt-2">Toca para abrir</p>
+                        </div>
+                        <div class="reason-back p-6 flex items-center justify-center text-center">
+                            <p class="text-sm sm:text-base text-[#fdf8ef] leading-relaxed">
+                                Porque no existen fronteras ni  horarios capaces de apagar un amor que crece más fuerte con cada dia que pasa.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="reason-card" onclick="this.classList.toggle('flipped')">
+                    <div class="reason-card-inner">
+                        <div class="reason-front glass-card p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#e6c27a]/20 border border-[#e6c27a]/50 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-snowflake text-[#e6c27a] text-xl"></i>
+                            </div>
+                            <h3 class="font-serif-elegant text-xl text-[#f8e5b5]">Tu voz y tu risa</h3>
+                            <p class="text-xs text-[#fdf8ef]/60 mt-2">Toca para abrir</p>
+                        </div>
+                        <div class="reason-back p-6 flex items-center justify-center text-center">
+                            <p class="text-sm sm:text-base text-[#fdf8ef] leading-relaxed">
+                                Tu risa es mi villancico favorito y escuchar tu voz es el mejor refugio después de cualquier día largo.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5 -->
+                <div class="reason-card" onclick="this.classList.toggle('flipped')">
+                    <div class="reason-card-inner">
+                        <div class="reason-front glass-card p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#e6c27a]/20 border border-[#e6c27a]/50 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-moon text-[#f8e5b5] text-xl"></i>
+                            </div>
+                            <h3 class="font-serif-elegant text-xl text-[#f8e5b5]">Nuestros sueños</h3>
+                            <p class="text-xs text-[#fdf8ef]/60 mt-2">Toca para abrir</p>
+                        </div>
+                        <div class="reason-back p-6 flex items-center justify-center text-center">
+                            <p class="text-sm sm:text-base text-[#fdf8ef] leading-relaxed">
+                                Porque cada plan que hacemos juntos me recuerda que mi futuro favorito siempre es a tu lado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6 -->
+                <div class="reason-card" onclick="this.classList.toggle('flipped')">
+                    <div class="reason-card-inner">
+                        <div class="reason-front glass-card p-6 flex flex-col items-center justify-center text-center">
+                            <div class="w-12 h-12 rounded-full bg-[#e6c27a]/20 border border-[#e6c27a]/50 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-gift text-[#e6c27a] text-xl"></i>
+                            </div>
+                            <h3 class="font-serif-elegant text-xl text-[#f8e5b5]">El regalo de ti</h3>
+                            <p class="text-xs text-[#fdf8ef]/60 mt-2">Toca para abrir</p>
+                        </div>
+                        <div class="reason-back p-6 flex items-center justify-center text-center">
+                            <p class="text-sm sm:text-base text-[#fdf8ef] leading-relaxed">
+                                Porque entre tantos regalos posibles en Navidad, tenerte en mi vida es el más hermoso que jamás podría pedir.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DESEO DE NAVIDAD FINAL -->
+        <section id="deseo-final" class="py-16 sm:py-24 text-center">
+            <div class="glass-card rounded-3xl p-8 sm:p-14 border border-[#e6c27a]/40 max-w-3xl mx-auto">
+                <i class="fa-solid fa-wand-magic-sparkles text-3xl text-[#f8e5b5] mb-4"></i>
+                <h2 class="font-script text-5xl sm:text-6xl text-[#f8e5b5] gold-glow mb-4">
+                    Tu Deseo de Navidad
+                </h2>
+                <p class="text-[#fdf8ef]/80 text-sm sm:text-base max-w-md mx-auto mb-8">
+                    Cierra los ojos un segundo, piensa en nuestro próximo abrazo y presiona el botón.
+                </p>
+
+                <button id="wishBtn"
+                        class="pulse-gold inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-[#c4963e] via-[#e6c27a] to-[#c4963e] text-[#2c0b16] font-bold text-base sm:text-lg tracking-wide shadow-2xl hover:scale-105 transition-all duration-300">
+                    <i class="fa-solid fa-gift text-xl"></i>
+                    <span>Pide un deseo / Abrir regalo</span>
+                </button>
+
+                <!-- Mensaje final revelado con animación -->
+                <div id="finalMessageBox" class="hidden mt-10 pt-8 border-t border-[#e6c27a]/30 transition-all duration-700">
+                    <p class="font-script text-4xl sm:text-5xl text-[#f8e5b5] gold-glow leading-snug mb-3">
+                        El mejor regalo siempre serás tú.
+                    </p>
+                    <p class="font-serif-elegant italic text-lg sm:text-2xl text-[#fdf8ef]">
+                        Feliz Navidad y pronto estaremos juntos.
+                    </p>
+                    <div class="mt-6 flex justify-center gap-3 text-[#e6c27a]">
+                        <i class="fa-solid fa-heart text-lg animate-bounce"></i>
+                        <i class="fa-solid fa-star text-lg animate-pulse"></i>
+                        <i class="fa-solid fa-heart text-lg animate-bounce" style="animation-delay: 0.2s;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-xs text-[#fdf8ef]/50 pt-6">
+            Hecho con todo mi amor para ti en esta Navidad <i class="fa-solid fa-heart text-[#d44d5c] mx-1"></i>
+        </footer>
+    </main>
+
+    <script>
+        /* =========================================================
+           2. MARCO DE FOTO FIJA (SIN SUBIDA NI REEMPLAZO)
+        ========================================================= */
+        // PEGA AQUÍ el enlace directo de tu foto (https://...) o el texto Base64 (data:image/...;base64,...)
+        const FOTO_FIJA_URL = "PEGA_AQUI_TU_ENLACE_O_BASE64";
+        const FOTO_RESPALDO_LOCAL = "foto.jpg";
+
+        const uploadedPhoto = document.getElementById('uploadedPhoto');
+        const photoPlaceholder = document.getElementById('photoPlaceholder');
+
+        function mostrarFotoFija(src) {
+            if (!src) return;
+            uploadedPhoto.src = src;
+            uploadedPhoto.classList.remove('hidden');
+            photoPlaceholder.classList.add('hidden');
+        }
+
+        function inicializarFotoFija() {
+            const urlLimpia = (FOTO_FIJA_URL || "").trim();
+            const tieneUrlFija = urlLimpia && !urlLimpia.includes("PEGA_AQUI_TU_ENLACE_O_BASE64");
+
+            uploadedPhoto.onerror = function() {
+                if (uploadedPhoto.dataset.triedFallback !== "1" && FOTO_RESPALDO_LOCAL) {
+                    uploadedPhoto.dataset.triedFallback = "1";
+                    uploadedPhoto.src = FOTO_RESPALDO_LOCAL;
+                } else {
+                    uploadedPhoto.classList.add('hidden');
+                    photoPlaceholder.classList.remove('hidden');
+                }
+            };
+
+            if (tieneUrlFija) {
+                mostrarFotoFija(urlLimpia);
+            } else if (FOTO_RESPALDO_LOCAL) {
+                mostrarFotoFija(FOTO_RESPALDO_LOCAL);
+            }
+        }
+
+        /* =========================================================
+           3. SOBRE INTERACTIVO Y CARTA EDITABLE
+        ========================================================= */
+        const envelopeBox = document.getElementById('envelopeBox');
+        const letterPaper = document.getElementById('letterPaper');
+        const envelopeHint = document.getElementById('envelopeHint');
+        let isEnvelopeOpen = false;
+
+        envelopeBox.addEventListener('click', () => {
+            isEnvelopeOpen = !isEnvelopeOpen;
+            if (isEnvelopeOpen) {
+                envelopeBox.classList.add('envelope-open');
+                letterPaper.classList.add('visible');
+                envelopeHint.textContent = 'Toca para cerrar';
+            } else {
+                envelopeBox.classList.remove('envelope-open');
+                letterPaper.classList.remove('visible');
+                envelopeHint.textContent = 'Toca para abrir';
+            }
+        });
+
+        // Lógica para editar la carta
+        const toggleEditLetterBtn = document.getElementById('toggleEditLetterBtn');
+        const editBtnText = document.getElementById('editBtnText');
+        const letterDisplay = document.getElementById('letterDisplay');
+        const letterEditor = document.getElementById('letterEditor');
+        const saveLetterBtn = document.getElementById('saveLetterBtn');
+
+        const letterSalutation = document.getElementById('letterSalutation');
+        const letterBody = document.getElementById('letterBody');
+        const letterSignature = document.getElementById('letterSignature');
+
+        const editSalutation = document.getElementById('editSalutation');
+        const editBody = document.getElementById('editBody');
+        const editSignature = document.getElementById('editSignature');
+
+        toggleEditLetterBtn.addEventListener('click', () => {
+            const isEditing = !letterEditor.classList.contains('hidden');
+            if (!isEditing) {
+                editSalutation.value = letterSalutation.textContent;
+                editBody.value = letterBody.textContent;
+                editSignature.value = letterSignature.textContent;
+                letterDisplay.classList.add('hidden');
+                letterEditor.classList.remove('hidden');
+                editBtnText.textContent = 'Cancelar';
+            } else {
+                letterEditor.classList.add('hidden');
+                letterDisplay.classList.remove('hidden');
+                editBtnText.textContent = 'Editar carta';
+            }
+        });
+
+        saveLetterBtn.addEventListener('click', () => {
+            letterSalutation.textContent = editSalutation.value.trim() || 'Mi amor,';
+            letterBody.textContent = editBody.value;
+            letterSignature.textContent = editSignature.value.trim() || 'Tu amor';
+            letterEditor.classList.add('hidden');
+            letterDisplay.classList.remove('hidden');
+            editBtnText.textContent = 'Editar carta';
+        });
+
+        /* =========================================================
+           4. LLUVIA DE CORAZONES DORADOS Y CHISPAS (DESEO FINAL)
+        ========================================================= */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        const wishBtn = document.getElementById('wishBtn');
+        const finalMessageBox = document.getElementById('finalMessageBox');
+        let particles = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function drawHeart(ctx, x, y, size, color, alpha, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function launchHearts() {
+            const colors = ['#e6c27a', '#f8e5b5', '#d44d5c', '#ffd700', '#fdf8ef'];
+            for (let i = 0; i < 85; i++) {
+                particles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 180,
+                    size: Math.random() * 14 + 10,
+                    speedY: Math.random() * 2.5 + 1.8,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.06,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: 1,
+                    isHeart: Math.random() < 0.72
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.y += p.speedY;
+                p.x += p.speedX + Math.sin(p.y * 0.03) * 0.6;
+                p.rotation += p.rotSpeed;
+
+                if (p.y > confettiCanvas.height * 0.75) {
+                    p.alpha -= 0.015;
+                }
+
+                if (p.alpha <= 0 || p.y > confettiCanvas.height + 40) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                if (p.isHeart) {
+                    drawHeart(confettiCtx, p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+                } else {
+                    confettiCtx.save();
+                    confettiCtx.globalAlpha = p.alpha;
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.beginPath();
+                    confettiCtx.arc(p.x, p.y, p.size * 0.28, 0, Math.PI * 2);
+                    confettiCtx.fill();
+                    confettiCtx.restore();
+                }
+            }
+
+            if (particles.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        wishBtn.addEventListener('click', () => {
+            finalMessageBox.classList.remove('hidden');
+            launchHearts();
+            wishBtn.innerHTML = '<i class="fa-solid fa-sparkles"></i><span>¡Más amor y magia!</span>';
+        });
+
+        /* =========================================================
+           5. CAJITA DE MÚSICA NAVIDEÑA (WEB AUDIO API)
+        ========================================================= */
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicLabel = document.getElementById('musicLabel');
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let melodyTimer = null;
+        let noteIndex = 0;
+
+        // Melodía suave estilo cajita de música ("Noche de Paz")
+        const melodyNotes = [
+            { freq: 392.00, dur: 0.65 }, // G4
+            { freq: 440.00, dur: 0.25 }, // A4
+            { freq: 392.00, dur: 0.45 }, // G4
+            { freq: 329.63, dur: 1.1 },  // E4
+
+            { freq: 392.00, dur: 0.65 }, // G4
+            { freq: 440.00, dur: 0.25 }, // A4
+            { freq: 392.00, dur: 0.45 }, // G4
+            { freq: 329.63, dur: 1.1 },  // E4
+
+            { freq: 587.33, dur: 0.8 },  // D5
+            { freq: 587.33, dur: 0.45 }, // D5
+            { freq: 493.88, dur: 1.1 },  // B4
+
+            { freq: 523.25, dur: 0.8 },  // C5
+            { freq: 523.25, dur: 0.45 }, // C5
+            { freq: 392.00, dur: 1.1 }   // G4
+        ];
+
+        function playMusicBoxNote(freq, duration) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // Envolvente suave de cajita de música
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.07, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration * 1.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration * 1.5);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlayingMusic) return;
+            const current = melodyNotes[noteIndex];
+            playMusicBoxNote(current.freq, current.dur);
+            noteIndex = (noteIndex + 1) % melodyNotes.length;
+            melodyTimer = setTimeout(scheduleNextNote, current.dur * 1000);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isPlayingMusic = !isPlayingMusic;
+            if (isPlayingMusic) {
+                musicIcon.className = 'fa-solid fa-volume-high text-sm text-[#e6c27a]';
+                musicLabel.textContent = 'Música: Encendida';
+                scheduleNextNote();
+            } else {
+                musicIcon.className = 'fa-solid fa-music text-sm';
+                musicLabel.textContent = 'Música: Apagada';
+                clearTimeout(melodyTimer);
+            }
+        });
+
+        /* =========================================================
+           INICIALIZACIÓN Y REDIMENSIONAMIENTO
+        ========================================================= */
+        window.addEventListener('resize', () => {
+            resizeSnowCanvas();
+            resizeConfettiCanvas();
+            createSnowflakes();
+        });
+
+        window.onload = function() {
+            inicializarFotoFija();
+            resizeSnowCanvas();
+            resizeConfettiCanvas();
+            createSnowflakes();
+            animateSnow();
+        };
+    </script>
+</body>
+</html>
